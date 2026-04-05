@@ -1,69 +1,119 @@
 # LLM Wiki
 
-A starter pattern for building personal knowledge bases that are maintained by an LLM.
+A markdown-first starter repo for building personal knowledge bases that are maintained by an LLM.
 
-This repository turns the high-level "LLM-maintained wiki" idea into a concrete, copyable project skeleton. It is intentionally lightweight: markdown-first, easy to open in Obsidian, and designed to work well with agentic coding tools such as Codex or Claude Code.
+Instead of asking the model to rediscover answers from raw documents every time, this pattern has the model incrementally maintain a persistent wiki: summaries, concept pages, entity pages, indexes, and logs that compound over time.
 
-The original idea document that this repo was built from is preserved in [`REFERENCE_PROMPT.md`](/Users/harsh/Codebase/llm-wiki/REFERENCE_PROMPT.md).
+The original idea document is preserved in [`REFERENCE_PROMPT.md`](/Users/harsh/Codebase/llm-wiki/REFERENCE_PROMPT.md).
 
-## What this repo gives you
+## What This Is
 
-- A clear separation between immutable raw sources and LLM-maintained wiki pages
-- An `AGENTS.md` file that defines how the agent should ingest, query, and lint the wiki
-- A starter wiki with an index, log, overview page, and category folders
-- A structure that works without embeddings or a database at small-to-medium scale
+This repo gives you a minimal but usable structure for an LLM-maintained wiki:
 
-## Directory layout
+- `raw/` for immutable source material
+- `wiki/` for LLM-authored markdown pages
+- `AGENTS.md` for the maintenance rules the agent should follow
+- `index.md` and `log.md` for lightweight navigation and chronology
+
+It is designed to work well with Obsidian plus an agentic coding tool like Codex or Claude Code.
+
+## Why This Pattern
+
+Most file-chat and RAG workflows reconstruct knowledge from scratch on each query. That works, but the synthesis is transient.
+
+This pattern is different:
+
+- new sources update existing pages instead of just being embedded for later retrieval
+- cross-links and contradictions accumulate over time
+- reusable answers can be filed back into the wiki as durable pages
+- the wiki becomes the main knowledge artifact, not chat history
+
+## Quick Start
+
+1. Clone this repo or copy the folder.
+2. Open it as an Obsidian vault if you want live graph/navigation.
+3. Put a source document into `raw/`.
+4. Open an LLM agent in this repo and tell it to follow [`AGENTS.md`](/Users/harsh/Codebase/llm-wiki/AGENTS.md).
+5. Ask the agent to ingest the source and update the wiki.
+
+## Repo Layout
 
 ```text
 .
 |-- AGENTS.md
+|-- REFERENCE_PROMPT.md
 |-- README.md
 |-- raw/
-|   `-- README.md
+|   |-- README.md
+|   `-- 2026-04-05-llm-wiki-concept-note.md
 `-- wiki/
     |-- concepts/
-    |   `-- README.md
+    |   |-- README.md
+    |   |-- index-first-navigation.md
+    |   |-- ingest-query-lint-loop.md
+    |   `-- persistent-wiki.md
     |-- entities/
-    |   `-- README.md
+    |   |-- README.md
+    |   |-- NotebookLM.md
+    |   |-- Obsidian.md
+    |   `-- Vannevar Bush.md
+    |-- sources/
+    |   |-- README.md
+    |   `-- 2026-04-05-llm-wiki-concept-note.md
     |-- index.md
     |-- log.md
-    |-- overview.md
-    `-- sources/
-        `-- README.md
+    `-- overview.md
 ```
 
-## How to use it
+## Included Example
 
-1. Open this folder as an Obsidian vault if you want a live wiki/graph interface.
-2. Put source material into `raw/`.
-3. Open an LLM agent in this repo and tell it to follow [`AGENTS.md`](/Users/harsh/Codebase/llm-wiki/AGENTS.md).
-4. Ask it to ingest a source, answer a question using the wiki, or lint the wiki for gaps and inconsistencies.
+The repo already includes one example ingest so the workflow is concrete rather than purely theoretical:
 
-## Recommended workflow
+- raw source: [`raw/2026-04-05-llm-wiki-concept-note.md`](/Users/harsh/Codebase/llm-wiki/raw/2026-04-05-llm-wiki-concept-note.md)
+- source summary: [`wiki/sources/2026-04-05-llm-wiki-concept-note.md`](/Users/harsh/Codebase/llm-wiki/wiki/sources/2026-04-05-llm-wiki-concept-note.md)
+- derived concept pages in [`wiki/concepts/`](/Users/harsh/Codebase/llm-wiki/wiki/concepts/README.md)
+- derived entity pages in [`wiki/entities/`](/Users/harsh/Codebase/llm-wiki/wiki/entities/README.md)
+
+That example is intentionally self-referential: it ingests the LLM Wiki idea into the LLM Wiki itself.
+
+## Typical Workflow
 
 ### Ingest
 
-- Add one source at a time to `raw/`
-- Ask the agent to process it
-- Review the resulting summary and cross-page updates in `wiki/`
+- Add a new source to `raw/`
+- Ask the agent to read it and update relevant wiki pages
+- Review the created or updated pages in `wiki/`
 
 ### Query
 
-- Ask questions against the wiki rather than the raw sources
-- When a response is worth keeping, ask the agent to file it back into the wiki as a new page
+- Ask questions against the wiki, not just the raw source files
+- Keep durable outputs by filing them back into the wiki
 
 ### Lint
 
-- Periodically ask the agent to check for stale claims, missing pages, orphaned notes, or contradictions
+- Periodically ask the agent to check for contradictions, stale claims, orphan pages, weak summaries, and missing links
 
-## Why start simple
+## Why Start Simple
 
-This repo intentionally avoids search infrastructure, databases, or bespoke code. For many personal or research workflows, a well-maintained `index.md` plus disciplined wiki conventions gets surprisingly far. If the wiki outgrows that, you can add tools later.
+This repo deliberately avoids databases, embeddings, and custom infrastructure. For many personal and research workflows, a disciplined markdown structure plus a maintained `index.md` is enough to get real value quickly.
 
-## Good next steps
+If the wiki grows large, you can add:
 
-- Add a real source file under `raw/` and run your first ingest
-- Tweak `AGENTS.md` to match your domain and preferences
-- Add frontmatter conventions if you want to use Obsidian Dataview
-- Add local search tooling once the wiki becomes large enough to need it
+- frontmatter conventions for Dataview
+- local markdown search tooling
+- custom ingest helpers
+- charts, slide decks, or other generated outputs
+
+## Files To Read First
+
+- [`README.md`](/Users/harsh/Codebase/llm-wiki/README.md): project overview
+- [`AGENTS.md`](/Users/harsh/Codebase/llm-wiki/AGENTS.md): how the agent should operate
+- [`wiki/index.md`](/Users/harsh/Codebase/llm-wiki/wiki/index.md): content navigation
+- [`wiki/log.md`](/Users/harsh/Codebase/llm-wiki/wiki/log.md): chronological history
+
+## Good Next Steps
+
+- Add a real external source under `raw/`
+- Run a second ingest and update the existing concept pages
+- Tune [`AGENTS.md`](/Users/harsh/Codebase/llm-wiki/AGENTS.md) for your domain
+- Add frontmatter or search tooling only when the wiki actually needs it
