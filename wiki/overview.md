@@ -17,11 +17,11 @@ The goal is to accumulate understanding over time instead of rediscovering it fr
 
 ## Current State
 
-This wiki is currently a starter scaffold. It has conventions and structure, but no ingested source material yet.
+This wiki now includes a first example ingest based on the repository's own concept note. The current pages define the core pattern, the operating loop, and a few reference entities that help explain how the system differs from retrieval-only workflows.
 
 ## Next Useful Actions
 
-- Add a first source to `raw/`
-- Create a summary page under `wiki/sources/`
-- Spin out the first real concept pages from that source
-- Update this overview once the wiki develops a clearer thematic center
+- Add a real external source to `raw/`
+- Create a second source summary under `wiki/sources/`
+- Revise existing concept pages with evidence from outside the seed note
+- Add new concepts or entities only when repeated material justifies them
