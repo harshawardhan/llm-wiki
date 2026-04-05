@@ -4,6 +4,8 @@ A starter pattern for building personal knowledge bases that are maintained by a
 
 This repository turns the high-level "LLM-maintained wiki" idea into a concrete, copyable project skeleton. It is intentionally lightweight: markdown-first, easy to open in Obsidian, and designed to work well with agentic coding tools such as Codex or Claude Code.
 
+The original idea document that this repo was built from is preserved in [`REFERENCE_PROMPT.md`](/Users/harsh/Codebase/llm-wiki/REFERENCE_PROMPT.md).
+
 ## What this repo gives you
 
 - A clear separation between immutable raw sources and LLM-maintained wiki pages
